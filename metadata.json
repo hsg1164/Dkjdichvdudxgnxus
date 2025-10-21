@@ -1,0 +1,5 @@
+{
+  "name": "Gemini AI Code Editor",
+  "description": "A professional code editor powered by Gemini. Generate HTML, CSS, and JavaScript code from a text prompt and see a live preview instantly. Perfect for rapid prototyping and learning.",
+  "requestFramePermissions": []
+}

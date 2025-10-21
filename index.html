@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini AI Code Editor</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': '#1e40af', // A nice blue
+                        'secondary': '#1f2937', // Dark gray
+                        'light': '#f3f4f6',
+                    },
+                    fontFamily: {
+                      sans: ['Inter', 'sans-serif'],
+                      mono: ['Fira Code', 'monospace'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Add a dark scrollbar for a better dark mode experience */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min/vs/loader.js"></script>
+    <script>
+      // This is the fix for the Monaco worker issue when loaded from a CDN
+      window.MonacoEnvironment = {
+        getWorkerUrl: function (moduleId, label) {
+          const cdn_path = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.44.0/min';
+          if (label === 'json') {
+            return `${cdn_path}/vs/language/json/json.worker.js`;
+          }
+          if (label === 'css' || label === 'scss' || label === 'less') {
+            return `${cdn_path}/vs/language/css/css.worker.js`;
+          }
+          if (label === 'html' || label === 'handlebars' || label === 'razor') {
+            return `${cdn_path}/vs/language/html/html.worker.js`;
+          }
+          if (label === 'typescript' || label === 'javascript') {
+            return `${cdn_path}/vs/language/typescript/ts.worker.js`;
+          }
+          return `${cdn_path}/vs/editor/editor.worker.js`;
+        }
+      };
+    </script>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.25.0",
+    "jszip": "https://esm.sh/jszip@3.10.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-800">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
